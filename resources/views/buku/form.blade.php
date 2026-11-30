@@ -10,7 +10,6 @@
 
 <form method="POST"
     action="{{ $buku->exists ? route('buku.update', $buku) : route('buku.store') }}">
-
     @csrf
 
     @if ($buku->exists)

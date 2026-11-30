@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,7 +9,7 @@
 
     <h1>Login Praktikum</h1>
 
-    {{-- Pesan berhasil logout --}}
+    {{-- Pesan status --}}
     @if (session('status'))
         <p style="color: green;">
             {{ session('status') }}
@@ -27,6 +26,7 @@
                 type="email"
                 name="email"
                 value="{{ old('email') }}"
+                required
             >
         </p>
 
@@ -35,6 +35,7 @@
             <input
                 type="password"
                 name="password"
+                required
             >
         </p>
 
@@ -46,6 +47,14 @@
 
         <button type="submit">Masuk</button>
     </form>
+
+    <hr>
+
+    {{-- Link Registrasi --}}
+    <p>
+        Belum punya akun?
+        <a href="{{ route('register') }}">Daftar sekarang</a>
+    </p>
 
 </body>
 </html>
